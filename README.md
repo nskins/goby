@@ -23,15 +23,66 @@ gem 'goby'
 
 And then execute:
 
-    $ bundle install
+```sh
+bundle install
+```
 
 Or install it yourself as:
 
-    $ gem install goby
+```sh
+gem install goby
+```
 
 ## Contributing
 
 Thank you for your interest in contributing! Please read our [guidelines](https://github.com/nskins/goby/blob/master/CONTRIBUTING.md) before sending a pull request.
+
+## Development Setup
+
+To contribute to Goby and/or run the test suite, you will need:
+
+- **Ruby 2.5.0**
+- **Bundler 1.16.1** (`gem install bundler -v 1.16.1`)
+- On Debian/Ubuntu, the system libraries needed to build Ruby's native extensions:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y libreadline-dev libssl-dev zlib1g-dev libffi-dev
+```
+
+If you manage Ruby with a version manager such as `asdf` or `rbenv`, make sure these libraries are installed **before** building Ruby. In particular, the `readline` extension is compiled into Ruby at build time. If the test suite fails with:
+
+```text
+cannot load such file -- readline (LoadError)
+```
+
+the installed Ruby was built without readline support. Install the system libraries with the above command and then reinstall Ruby. For example, with `asdf`:
+
+```sh
+asdf uninstall ruby 2.5.0
+asdf install ruby 2.5.0
+```
+
+If the following line works, then readline support is enabled.
+
+```sh
+ruby -e 'require "readline"; puts "readline OK"'
+```
+
+Finally, install the project's development and test dependencies:
+
+```sh
+gem install bundler -v 1.16.1
+bundle install
+```
+
+Run the test suite:
+
+```sh
+bundle exec rspec
+```
+
+Background music playback defaults to the external `timidity` program, but it is disabled by default and is not required to run the test suite.
 
 ## Documentation
 
