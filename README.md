@@ -42,8 +42,7 @@ Thank you for your interest in contributing! Please read our [guidelines](https:
 To contribute to Goby and/or run the test suite, you will need:
 
 - **Ruby 4.0.10**
-- **Bundler 4.0.20** (`gem install bundler -v 4.0.20`)
-- On Debian/Ubuntu, the system libraries needed to build Ruby's native extensions:
+- Various system libraries needed to build Ruby's native extensions:
 
 ```sh
 sudo apt-get update
@@ -69,10 +68,9 @@ If the following line works, then readline support is enabled.
 ruby -e 'require "readline"; puts "readline OK"'
 ```
 
-Finally, install the project's development and test dependencies:
+For development, install the project's dependencies:
 
 ```sh
-gem install bundler -v 4.0.20
 bundle install
 ```
 
