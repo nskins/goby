@@ -112,14 +112,14 @@ RSpec.describe do
       it "should save the game" do
         # Rename the original file.
         random_string = "n483oR38Avdis3"
-        File.rename("player.yaml", random_string) if File.exists?("player.yaml")
+        File.rename("player.yaml", random_string) if File.exist?("player.yaml")
 
         interpret_command("save", player)
-        expect(File.exists?("player.yaml")).to be true
+        expect(File.exist?("player.yaml")).to be true
         File.delete("player.yaml")
 
         # Return the original data to the file.
-        File.rename(random_string, "player.yaml") if File.exists?(random_string)
+        File.rename(random_string, "player.yaml") if File.exist?(random_string)
       end
 
       it "should drop a disposable item" do

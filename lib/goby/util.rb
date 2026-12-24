@@ -105,7 +105,7 @@ module Goby
   # @return [Player] the player corresponding to the save data.
   def load_game(filename)
     begin
-      player = YAML.load_file(filename)
+      player = YAML.unsafe_load_file(filename)
       return player
     rescue
       return nil
