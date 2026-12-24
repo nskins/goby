@@ -36,4 +36,4 @@ Keep the documentation up-to-date. Use the style present throughout the codebase
 
 ## Pull Requests
 
-Ensure that all of your code includes the commits from the `master` branch. Run the `rspec` command in the top-level directory to verify that all tests are passing. You will make your pull request to the branch specified in the issue tracker. If no branch has been mentioned, please write a comment on the appropriate issue, and we will follow up shortly.
+Ensure that all of your code includes the commits from the `master` branch. Run the `bundle exec rspec` command in the top-level directory to verify that all tests are passing. You will make your pull request to the branch specified in the issue tracker. If no branch has been mentioned, please write a comment on the appropriate issue, and we will follow up shortly.
