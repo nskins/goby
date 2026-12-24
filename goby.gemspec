@@ -11,6 +11,7 @@ Gem::Specification.new do |spec|
   spec.summary       = %q{Framework for creating text RPGs.}
   spec.homepage      = "https://github.com/nskins/goby"
   spec.license       = "MIT"
+  spec.required_ruby_version = ">= 4.0"
 
   spec.files = Dir["{exe}/**/*", "{lib}/**/*", "{res}/**/*", "LICENSE", "README.md" ]
   spec.bindir        = "exe"
