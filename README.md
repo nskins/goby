@@ -47,7 +47,7 @@ To contribute to Goby and/or run the test suite, you will need:
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y libreadline-dev libssl-dev zlib1g-dev libffi-dev
+sudo apt-get install -y libreadline-dev libssl-dev zlib1g-dev libffi-dev libyaml-dev
 ```
 
 If you manage Ruby with a version manager such as `asdf` or `rbenv`, make sure these libraries are installed **before** building Ruby. In particular, the `readline` extension is compiled into Ruby at build time. If the test suite fails with:
