@@ -80,10 +80,14 @@ Run the test suite:
 bundle exec rspec
 ```
 
+The test suite uses SimpleCov and writes a coverage report to `coverage/`.
+
 Background music playback defaults to the external `timidity` program, but it is disabled by default and is not required to run the test suite.
 
 ## Documentation
 
 We use [YARD](https://github.com/lsegal/yard) for documentation. In order to generate the documentation (which will be stored in the doc/ directory), run the following command in the project's root directory:
 
-    $ yardoc
+```sh
+bundle exec yardoc
+```
