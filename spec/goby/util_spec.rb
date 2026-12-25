@@ -166,6 +166,17 @@ RSpec.describe do
       it "prints custom prompt and doesn't print the newline if doublespace is marked as false" do
         expect{ __stdin('test') {player_input doublespace: false, prompt: 'testing: '} }.to output("testing: ").to_stdout
       end
+
+      it "passes the prompt to Readline in interactive mode" do
+        test_env = ENV['TEST']
+        begin
+          ENV.delete('TEST')
+          expect(Readline).to receive(:readline).with('> ', false).and_return('x')
+          expect(player_input(prompt: '> ', doublespace: false)).to eq('x')
+        ensure
+          ENV['TEST'] = test_env
+        end
+      end
     end
   end
 end
