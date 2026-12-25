@@ -142,8 +142,7 @@ module Goby
       treasure = fighter.sample_treasures
       add_loot(gold, [treasure]) unless gold.nil? && treasure.nil?
 
-      type("Press enter to continue...")
-      player_input
+      player_input prompt: "Press enter to continue..."
     end
 
     # Moves the player down. Increases 'y' coordinate by 1.
