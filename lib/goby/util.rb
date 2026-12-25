@@ -55,8 +55,12 @@ module Goby
   def player_input(lowercase: true, prompt: '', doublespace: true)
 
     # When using Readline, rspec actually prompts the user for input, freezing the tests.
-    print prompt
-    input = (ENV['TEST'] == 'rspec') ? gets.chomp : Readline.readline(" \b", false)
+    if ENV['TEST'] == 'rspec'
+      print prompt
+      input = $stdin.gets.chomp
+    else
+      input = Readline.readline(prompt, false)
+    end
     puts "\n" if doublespace
 
     if ((input.size > 1) and (input != Readline::HISTORY.to_a[-1]))
@@ -105,7 +109,7 @@ module Goby
   # @return [Player] the player corresponding to the save data.
   def load_game(filename)
     begin
-      player = YAML.load_file(filename)
+      player = YAML.unsafe_load_file(filename)
       return player
     rescue
       return nil

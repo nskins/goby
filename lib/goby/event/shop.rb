@@ -31,8 +31,7 @@ module Goby
       print_items
       return if @items.empty?
 
-      print "What would you like (or none)?: "
-      name = player_input
+      name = player_input prompt: "What would you like (or none)?: "
       index = has_item(name)
 
       # The player does not want to buy an item.
@@ -45,8 +44,7 @@ module Goby
 
       # The specified item exists in the shop's inventory.
       item = @items[index]
-      print "How many do you want?: "
-      amount_to_buy = player_input
+      amount_to_buy = player_input prompt: "How many do you want?: "
       total_cost = amount_to_buy.to_i * item.price
 
       if total_cost > player.gold # not enough gold.
@@ -84,8 +82,7 @@ module Goby
     # @return [String] the player's input.
     def print_gold_and_greeting(player)
       puts "Current gold in your pouch: #{player.gold}."
-      print "Would you like to buy, sell, or exit?: "
-      input = player_input doublespace: false
+      input = player_input(prompt: "Would you like to buy, sell, or exit?: ", doublespace: false)
       print "\n"
       return input
     end
@@ -144,8 +141,7 @@ module Goby
 
       player.print_inventory
 
-      print "What would you like to sell? (or none): "
-      input = player_input
+      input = player_input prompt: "What would you like to sell? (or none): "
       index = player.has_item(input)
 
       # The player does not want to sell an item.
@@ -165,8 +161,7 @@ module Goby
       end
 
       puts "I'll buy that for #{purchase_price(item)} gold."
-      print "How many do you want to sell?: "
-      amount_to_sell = player_input.to_i
+      amount_to_sell = player_input(prompt: "How many do you want to sell?: ").to_i
 
       if amount_to_sell > item_count # more than in the inventory.
         print "You don't have that many to sell!\n\n"
