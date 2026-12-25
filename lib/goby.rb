@@ -1,5 +1,6 @@
 # Import order matters.
 
+require 'goby/version'
 require 'goby/scaffold'
 require 'goby/extension'
 require 'goby/util'

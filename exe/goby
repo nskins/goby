@@ -1,4 +1,4 @@
 #!/usr/bin/env ruby
 
-require 'goby'
-Goby::Scaffold::simple "goby-project"
+require 'goby/cli'
+Goby::CLI.run
