@@ -25,6 +25,15 @@ RSpec.describe Scaffold do
       FileUtils.remove_dir project
 
     end
+
+    it "should not use File.exists?, removed in Ruby 4.0" do
+
+      main = File.read File.expand_path(
+        "../../res/scaffold/simple/main.rb", __dir__)
+      expect(main).to include 'File.exist?("player.yaml")'
+      expect(main).not_to include "File.exists?"
+
+    end
   end
 
 end
