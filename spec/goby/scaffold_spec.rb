@@ -17,9 +17,20 @@ RSpec.describe Scaffold do
       end
 
       # Ensure all of the files exist.
-      [ '.gitignore', 'src/main.rb', 'src/map/farm.rb' ].each do |file|
+      [ '.gitignore', 'Gemfile', 'README.md',
+        'src/main.rb', 'src/map/farm.rb' ].each do |file|
         expect(File.exist? "#{project}/#{file}").to be true
       end
+
+      # Ensure the project declares its dependency on Goby.
+      gemfile = File.read "#{project}/Gemfile"
+      expect(gemfile).to include "source 'https://rubygems.org'"
+      expect(gemfile).to include "gem 'goby'"
+
+      # Ensure the project explains how to install and run it.
+      readme = File.read "#{project}/README.md"
+      expect(readme).to include "bundle install"
+      expect(readme).to include "ruby src/main.rb"
 
       # Clean up the scaffolding.
       FileUtils.remove_dir project
