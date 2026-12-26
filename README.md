@@ -15,23 +15,19 @@ Interested to see what you can do with Goby? Look no further!
 
 In order to start using Goby in your application, follow these instructions:
 
-Add this line to your application's Gemfile:
-
-```ruby
-gem 'goby'
-```
-
-And then execute:
-
-```sh
-bundle install
-```
-
-Or install it yourself as:
+Install the gem:
 
 ```sh
 gem install goby
 ```
+
+Once Goby is installed, create a starter project with:
+
+```sh
+goby new <project-name>
+```
+
+This creates a simple project in a directory named `<project-name>`.
 
 ## Contributing
 

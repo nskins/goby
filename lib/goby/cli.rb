@@ -12,13 +12,33 @@ module Goby
     # @param [Array<String>] argv the command-line arguments.
     def self.run(argv = ARGV)
       OptionParser.new do |opts|
+        opts.banner = <<~BANNER
+          Usage:
+              goby [options]
+              goby new <project-name>
+
+          Commands:
+              new <project-name>               Create a new project
+
+          Options:
+        BANNER
+
         opts.on('-v', '--version', 'Print the version') do
           puts "Goby v#{Goby::VERSION}"
           exit 0
         end
       end.parse!(argv)
 
-      Scaffold.simple "goby-project"
+      if argv.first == 'new'
+        if argv.length != 2
+          $stderr.puts 'Usage: goby new <project-name>'
+          exit 1
+        end
+
+        Scaffold.simple argv[1]
+      else
+        Scaffold.simple "goby-project"
+      end
     end
 
   end
