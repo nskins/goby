@@ -27,7 +27,7 @@ Once Goby is installed, create a starter project with:
 goby new <project-name>
 ```
 
-This creates a simple project in a directory named `<project-name>`.
+This creates a simple project in a directory named `<project-name>`. Check out the `README.md` in your new project to run the game.
 
 ## Contributing
 
