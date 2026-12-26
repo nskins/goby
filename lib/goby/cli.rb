@@ -18,7 +18,16 @@ module Goby
         end
       end.parse!(argv)
 
-      Scaffold.simple "goby-project"
+      if argv.first == 'new'
+        if argv.length != 2
+          $stderr.puts 'Usage: goby new <project-name>'
+          exit 1
+        end
+
+        Scaffold.simple argv[1]
+      else
+        Scaffold.simple "goby-project"
+      end
     end
 
   end
