@@ -6,8 +6,8 @@ RSpec.describe Music do
   include Music
 
   before(:all) do
-    _relativePATH = __dir__
-    @music = "#{_relativePATH}/bach.mid"
+    relativePATH = __dir__
+    @music = "#{relativePATH}/bach.mid"
   end
 
   # If you do not have BGM support and would like to run the
