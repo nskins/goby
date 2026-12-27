@@ -52,35 +52,35 @@ RSpec.describe Integer do
 end
 
 RSpec.describe String do
-  context 'positive?' do
+  context 'is positive?' do
     it 'returns true for a positive string' do
-      expect('y'.positive?).to be true
-      expect('yes'.positive?).to be true
-      expect('yeah'.positive?).to be true
-      expect('ok'.positive?).to be true
+      expect('y'.is_positive?).to be true
+      expect('yes'.is_positive?).to be true
+      expect('yeah'.is_positive?).to be true
+      expect('ok'.is_positive?).to be true
     end
 
     it 'returns false for a non-positive string' do
-      expect('maybe'.positive?).to be false
-      expect('whatever'.positive?).to be false
-      expect('no'.positive?).to be false
-      expect('nah'.positive?).to be false
+      expect('maybe'.is_positive?).to be false
+      expect('whatever'.is_positive?).to be false
+      expect('no'.is_positive?).to be false
+      expect('nah'.is_positive?).to be false
     end
   end
 
-  context 'negative?' do
+  context 'is negative?' do
     it 'returns true for a negative string' do
-      expect('n'.negative?).to be true
-      expect('no'.negative?).to be true
-      expect('nah'.negative?).to be true
-      expect('nope'.negative?).to be true
+      expect('n'.is_negative?).to be true
+      expect('no'.is_negative?).to be true
+      expect('nah'.is_negative?).to be true
+      expect('nope'.is_negative?).to be true
     end
 
     it 'returns false for a non-negative string' do
-      expect('maybe'.negative?).to be false
-      expect('whatever'.negative?).to be false
-      expect('sure'.negative?).to be false
-      expect('okey dokey'.negative?).to be false
+      expect('maybe'.is_negative?).to be false
+      expect('whatever'.is_negative?).to be false
+      expect('sure'.is_negative?).to be false
+      expect('okey dokey'.is_negative?).to be false
     end
   end
 end

@@ -29,12 +29,12 @@ class String
   NEGATIVE_RESPONSES = Set.new %w[n nah no nope]
 
   # Returns true iff the string is affirmative/positive.
-  def positive?
+  def is_positive?
     POSITIVE_RESPONSES.include?(self)
   end
 
   # Returns true iff the string is negatory/negative.
-  def negative?
+  def is_negative?
     NEGATIVE_RESPONSES.include?(self)
   end
 end
