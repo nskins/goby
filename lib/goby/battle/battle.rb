@@ -1,10 +1,8 @@
 require 'goby'
 
 module Goby
-
   # Representation of a fight between two Fighters.
   class Battle
-
     # @param [Entity] entity_a the first entity in the battle
     # @param [Entity] entity_b the second entity in the battle
     def initialize(entity_a, entity_b)
@@ -18,7 +16,7 @@ module Goby
     def determine_winner
       type("#{entity_a.name} enters a battle with #{entity_b.name}!\n\n")
       until someone_dead?
-        #Determine order of attacks
+        # Determine order of attacks
         attackers = determine_order
 
         # Both choose an attack.
@@ -28,7 +26,7 @@ module Goby
           # The attacker runs its attack on the other attacker.
           attacks[i].run(attackers[i], attackers[(i + 1) % 2])
 
-          if (attackers[i].escaped)
+          if attackers[i].escaped
             attackers[i].escaped = false
             return
           end
@@ -37,8 +35,8 @@ module Goby
         end
       end
 
-      #If @entity_a is dead return @entity_b, otherwise return @entity_a
-      entity_a.stats[:hp] <=0 ? entity_b : entity_a
+      # If @entity_a is dead return @entity_b, otherwise return @entity_a
+      entity_a.stats[:hp] <= 0 ? entity_b : entity_a
     end
 
     private
@@ -66,5 +64,4 @@ module Goby
 
     attr_reader :entity_a, :entity_b
   end
-
 end

@@ -1,24 +1,22 @@
 require 'goby'
 
 module Goby
-
   # A non-player character with whom the player can interact.
   # Always activated with the 'talk' command.
   class NPC < Event
-
     # @param [String] name the name.
     # @param [Integer] mode convenient way for a NPC to have multiple actions.
     # @param [Boolean] visible whether the NPC can be seen/activated.
-    def initialize(name: "NPC", mode: 0, visible: true)
+    def initialize(name: 'NPC', mode: 0, visible: true)
       super(mode: mode, visible: visible)
       @name = name
-      @command = "talk"
+      @command = 'talk'
     end
 
     # The function that runs when the player speaks to the NPC.
     #
     # @param [Player] player the one speaking to the NPC.
-    def run(player)
+    def run(_player)
       say "Hello!\n\n"
     end
 
@@ -31,5 +29,4 @@ module Goby
 
     attr_accessor :name
   end
-
 end

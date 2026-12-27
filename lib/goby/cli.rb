@@ -3,10 +3,8 @@ require 'goby/version'
 require 'goby/scaffold'
 
 module Goby
-
   # Command-line interface for the goby executable.
   module CLI
-
     # Runs the goby command-line interface.
     #
     # @param [Array<String>] argv the command-line arguments.
@@ -31,16 +29,14 @@ module Goby
 
       if argv.first == 'new'
         if argv.length != 2
-          $stderr.puts 'Usage: goby new <project-name>'
+          warn 'Usage: goby new <project-name>'
           exit 1
         end
 
         Scaffold.simple argv[1]
       else
-        Scaffold.simple "goby-project"
+        Scaffold.simple 'goby-project'
       end
     end
-
   end
-
 end

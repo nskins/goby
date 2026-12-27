@@ -1,10 +1,8 @@
 require 'goby'
 
 module Goby
-
   # Allows a player to buy and sell Items.
   class Shop < Event
-
     # Message for when the shop has nothing to sell.
     NO_ITEMS_MESSAGE = "Sorry, we're out of stock right now!\n\n"
     # Message for when the player has nothing to sell.
@@ -16,10 +14,10 @@ module Goby
     # @param [Integer] mode convenient way for a shop to have multiple actions.
     # @param [Boolean] visible whether the shop can be seen/activated.
     # @param [[Item]] items an array of items that the shop sells.
-    def initialize(name: "Shop", mode: 0, visible: true, items: [])
+    def initialize(name: 'Shop', mode: 0, visible: true, items: [])
       super(mode: mode, visible: visible)
       @name = name
-      @command = "shop"
+      @command = 'shop'
       @items = items
     end
 
@@ -27,15 +25,14 @@ module Goby
     #
     # @param [Player] player the player trying to buy an item.
     def buy(player)
-
       print_items
       return if @items.empty?
 
-      name = player_input prompt: "What would you like (or none)?: "
+      name = player_input prompt: 'What would you like (or none)?: '
       index = has_item(name)
 
       # The player does not want to buy an item.
-      return if name.casecmp("none").zero?
+      return if name.casecmp('none').zero?
 
       if index.nil? # non-existent item.
         print "I don't have #{name}!\n\n"
@@ -44,7 +41,7 @@ module Goby
 
       # The specified item exists in the shop's inventory.
       item = @items[index]
-      amount_to_buy = player_input prompt: "How many do you want?: "
+      amount_to_buy = player_input prompt: 'How many do you want?: '
       total_cost = amount_to_buy.to_i * item.price
 
       if total_cost > player.gold # not enough gold.
@@ -52,7 +49,7 @@ module Goby
         print "You only have #{player.gold}, but you need #{total_cost}!\n\n"
         return
       elsif amount_to_buy.to_i < 1 # non-positive amount.
-        puts "Is this some kind of joke?"
+        puts 'Is this some kind of joke?'
         print "You need to request a positive amount!\n\n"
         return
       end
@@ -61,7 +58,6 @@ module Goby
       player.remove_gold(total_cost)
       player.add_item(item, amount_to_buy.to_i)
       print "Thank you for your patronage!\n\n"
-
     end
 
     # Returns the index of the specified item, if it exists.
@@ -72,7 +68,7 @@ module Goby
       @items.each_with_index do |item, index|
         return index if item.name.casecmp(name).zero?
       end
-      return
+      nil
     end
 
     # Displays the player's current amount of gold
@@ -82,9 +78,9 @@ module Goby
     # @return [String] the player's input.
     def print_gold_and_greeting(player)
       puts "Current gold in your pouch: #{player.gold}."
-      input = player_input(prompt: "Would you like to buy, sell, or exit?: ", doublespace: false)
+      input = player_input(prompt: 'Would you like to buy, sell, or exit?: ', doublespace: false)
       print "\n"
-      return input
+      input
     end
 
     # Displays a formatted list of the Shop's items
@@ -111,15 +107,14 @@ module Goby
     #
     # @param [Player] player the player interacting with the shop.
     def run(player)
-
       # Initial greeting.
       puts "Welcome to #{@name}."
       input = print_gold_and_greeting(player)
 
-      while input.casecmp("exit").nonzero?
-        if input.casecmp("buy").zero?
+      while input.casecmp('exit').nonzero?
+        if input.casecmp('buy').zero?
           buy(player)
-        elsif input.casecmp("sell").zero?
+        elsif input.casecmp('sell').zero?
           sell(player)
         end
         input = print_gold_and_greeting(player)
@@ -132,7 +127,6 @@ module Goby
     #
     # @param [Player] player the player trying to sell an item.
     def sell(player)
-
       # The player has nothing to sell.
       if player.inventory.empty?
         print NOTHING_TO_SELL
@@ -141,11 +135,11 @@ module Goby
 
       player.print_inventory
 
-      input = player_input prompt: "What would you like to sell? (or none): "
+      input = player_input prompt: 'What would you like to sell? (or none): '
       index = player.has_item(input)
 
       # The player does not want to sell an item.
-      return if input.casecmp("none").zero?
+      return if input.casecmp('none').zero?
 
       if index.nil? # non-existent item.
         print "You can't sell what you don't have.\n\n"
@@ -161,13 +155,13 @@ module Goby
       end
 
       puts "I'll buy that for #{purchase_price(item)} gold."
-      amount_to_sell = player_input(prompt: "How many do you want to sell?: ").to_i
+      amount_to_sell = player_input(prompt: 'How many do you want to sell?: ').to_i
 
       if amount_to_sell > item_count # more than in the inventory.
         print "You don't have that many to sell!\n\n"
         return
       elsif amount_to_sell < 1 # non-positive amount specified.
-        puts "Is this some kind of joke?"
+        puts 'Is this some kind of joke?'
         print "You need to sell a positive amount!\n\n"
         return
       end
@@ -175,11 +169,8 @@ module Goby
       player.add_gold(purchase_price(item) * amount_to_sell)
       player.remove_item(item, amount_to_sell)
       print "Thank you for your patronage!\n\n"
-
     end
 
     attr_accessor :name, :items
-
   end
-
 end
