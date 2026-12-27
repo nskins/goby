@@ -10,19 +10,9 @@ end
 
 # Provides additional methods for Integer.
 class Integer
-  # Returns true if the integer is a positive number.
-  def positive?
-    self > 0
-  end
-
   # Returns true if the integer is not a positive number.
   def nonpositive?
     self <= 0
-  end
-
-  # Returns true if the integer is a negative number.
-  def negative?
-    self < 0
   end
 
   # Returns true if the integer is not a negative number.
