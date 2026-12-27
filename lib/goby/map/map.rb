@@ -1,11 +1,11 @@
-module Goby
+# frozen_string_literal: true
 
+module Goby
   # A 2D arrangement of Tiles. The Player can move around on it.
   class Map
-
     # @param [String] name the name.
     # @param [[Tile]] tiles the content of the map.
-    def initialize(name: "Map", tiles: [[Tile.new]], music: nil)
+    def initialize(name: 'Map', tiles: [[Tile.new]], music: nil)
       @name = name
       @tiles = tiles
       @music = music
@@ -18,28 +18,26 @@ module Goby
     # @param [Integer] x the x-coordinate.
     # @return [Boolean] the existence of the tile.
     def in_bounds(y, x)
-      return (y.nonnegative? && y < @tiles.length && x.nonnegative? && x < @tiles[y].length)
+      y.nonnegative? && y < @tiles.length && x.nonnegative? && x < @tiles[y].length
     end
 
     # Prints the map in a nice format.
     def to_s
-      output = ""
+      output = ''
       @tiles.each do |row|
         row.each do |tile|
-          output += (tile.graphic + " ")
+          output += "#{tile.graphic} "
         end
         output += "\n"
       end
-      return output
+      output
     end
 
     # @param [Map] rhs the Map on the right.
-    def ==(rhs)
-      return @name == rhs.name
+    def ==(other)
+      @name == other.name
     end
 
     attr_accessor :name, :tiles, :music
-
   end
-
 end

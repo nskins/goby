@@ -4,6 +4,7 @@
 ### Ruby ###
 *.gem
 *.rbc
+/bin/
 /.config
 /coverage/
 /InstalledFiles

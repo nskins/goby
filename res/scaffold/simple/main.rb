@@ -1,25 +1,25 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 include Goby
 
-require_relative 'map/farm.rb'
+require_relative 'map/farm'
 
 # Set this to true in order to use BGM.
-Music::set_playback(false)
+Music.set_playback(false)
 
 # By default, we've included no music files.
 # The Music module also includes a function
 # to change the music-playing program.
 
 # Clear the terminal.
-system("clear")
+system('clear')
 
 # Allow the player to load an existing game.
-if File.exist?("player.yaml")
-  input = player_input prompt: "Load the saved file?: "
-  if input.is_positive?
-    player = load_game("player.yaml")
-  end
+if File.exist?('player.yaml')
+  input = player_input prompt: 'Load the saved file?: '
+  player = load_game('player.yaml') if input.is_positive?
 end
 
 # No load? Create a new player.

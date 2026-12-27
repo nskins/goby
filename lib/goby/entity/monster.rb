@@ -1,10 +1,10 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 module Goby
-
   # An Entity controlled by the CPU. Used for battle against Players.
   class Monster < Entity
-
     include Fighter
 
     # @param [String] name the name.
@@ -14,7 +14,7 @@ module Goby
     # @param [[BattleCommand]] battle_commands the commands that can be used in battle.
     # @param [Hash] outfit the coolection of equippable items currently worn.
     # @param [[C(Item, Integer)]] treasures an array of treasures and the likelihood of receiving each.
-    def initialize(name: "Monster", stats: {}, inventory: [], gold: 0, battle_commands: [], outfit: {},
+    def initialize(name: 'Monster', stats: {}, inventory: [], gold: 0, battle_commands: [], outfit: {},
                    treasures: [])
       super(name: name, stats: stats, inventory: inventory, gold: gold, outfit: outfit)
       @treasures = treasures
@@ -44,7 +44,7 @@ module Goby
         monster.inventory << C[pair.first.clone, pair.second]
       end
 
-      return monster
+      monster
     end
 
     # What to do if the Monster dies in a Battle.
@@ -86,5 +86,4 @@ module Goby
 
     attr_reader :treasures, :total_treasures
   end
-
 end
