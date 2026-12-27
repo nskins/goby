@@ -1,12 +1,12 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 module Goby
-
   # Extends upon Entity by providing a location in the
   # form of a Map and a pair of y-x location. Overrides
   # some methods to accept input during battle.
   class Player < Entity
-
     include WorldCommand
     include Fighter
 
@@ -27,17 +27,18 @@ module Goby
     # @param [Hash] outfit the collection of equippable items currently worn.
     # @param [Location] location the place at which the player should start.
     # @param [Location] respawn_location the place at which the player respawns.
-    def initialize(name: "Player", stats: {}, inventory: [], gold: 0, battle_commands: [],
+    def initialize(name: 'Player', stats: {}, inventory: [], gold: 0, battle_commands: [],
                    outfit: {}, location: nil, respawn_location: nil)
       super(name: name, stats: stats, inventory: inventory, gold: gold, outfit: outfit)
-      @saved_maps = Hash.new
+      @saved_maps = {}
 
       # Ensure that the map and the location are valid.
       new_map = DEFAULT_MAP
       new_coords = DEFAULT_COORDS
-      if (location && location.map && location.coords)
-        y = location.coords.first; x = location.coords.second
-        if (location.map.in_bounds(y, x) && location.map.tiles[y][x].passable)
+      if location&.map && location.coords
+        y = location.coords.first
+        x = location.coords.second
+        if location.map.in_bounds(y, x) && location.map.tiles[y][x].passable
           new_map = location.map
           new_coords = location.coords
         end
@@ -47,28 +48,28 @@ module Goby
 
       move_to(Location.new(new_map, new_coords))
       @respawn_location = respawn_location || @location
-      @saved_maps = Hash.new
+      @saved_maps = {}
     end
 
     # Uses player input to determine the battle command.
     #
     # @return [BattleCommand] the chosen battle command.
     def choose_attack
-      print_battle_commands(header = "Choose an attack:")
+      print_battle_commands('Choose an attack:')
 
       input = player_input
       index = has_battle_command(input)
 
-      #input error loop
-      while !index
+      # input error loop
+      until index
         puts "You don't have '#{input}'"
-        print_battle_commands(header = "Try one of these:")
+        print_battle_commands('Try one of these:')
 
         input = player_input
         index = has_battle_command(input)
       end
 
-      return @battle_commands[index]
+      @battle_commands[index]
     end
 
     # Requires input to select item and on whom to use it
@@ -81,12 +82,12 @@ module Goby
       item = nil
 
       # Choose the item to use.
-      while !index
+      until index
         print_inventory
-        puts "Which item would you like to use?"
+        puts 'Which item would you like to use?'
         input = player_input prompt: "(or type 'pass' to forfeit the turn): "
 
-        return if (input.casecmp("pass").zero?)
+        return if input.casecmp('pass').zero?
 
         index = has_item(input)
 
@@ -100,22 +101,22 @@ module Goby
       whom = nil
 
       # Choose on whom to use the item.
-      while !whom
+      until whom
         puts "On whom will you use the item (#{@name} or #{enemy.name})?"
         input = player_input prompt: "(or type 'pass' to forfeit the turn): "
 
-        return if (input.casecmp("pass").zero?)
+        return if input.casecmp('pass').zero?
 
-        if (input.casecmp(@name).zero?)
+        if input.casecmp(@name).zero?
           whom = self
-        elsif (input.casecmp(enemy.name).zero?)
+        elsif input.casecmp(enemy.name).zero?
           whom = enemy
         else
           print "What?! Choose either #{@name} or #{enemy.name}!\n\n"
         end
       end
 
-      return C[item, whom]
+      C[item, whom]
     end
 
     # Sends the player back to a safe location,
@@ -142,7 +143,7 @@ module Goby
       treasure = fighter.sample_treasures
       add_loot(gold, [treasure]) unless gold.nil? && treasure.nil?
 
-      player_input prompt: "Press enter to continue..."
+      player_input prompt: 'Press enter to continue...'
     end
 
     # Moves the player down. Increases 'y' coordinate by 1.
@@ -167,7 +168,6 @@ module Goby
     #
     # @param [Location] location the new location.
     def move_to(location)
-
       map = location.map
       y = location.coords.first
       x = location.coords.second
@@ -183,21 +183,21 @@ module Goby
       @moved = true
 
       # Prevents moving onto nonexistent and impassable tiles.
-      return if !(map.in_bounds(y, x) && map.tiles[y][x].passable)
+      return unless map.in_bounds(y, x) && map.tiles[y][x].passable
 
       # Update the location and surrounding tiles.
       @location = Location.new(
-        @saved_maps[map.name] ? @saved_maps[map.name] : map, location.coords)
+        @saved_maps[map.name] || map, location.coords
+      )
       update_map
 
       tile = @location.map.tiles[y][x]
-      unless tile.monsters.empty?
-        # 50% chance to encounter monster (TODO: too high?)
-        if [true, false].sample
-          clone = tile.monsters[Random.rand(0..(tile.monsters.size-1))].clone
-          battle(clone)
-        end
-      end
+      return if tile.monsters.empty?
+      # 50% chance to encounter monster (TODO: too high?)
+      return unless [true, false].sample
+
+      clone = tile.monsters[Random.rand(0..(tile.monsters.size - 1))].clone
+      battle(clone)
     end
 
     # Moves the player up. Decreases 'y' coordinate by 1.
@@ -209,17 +209,16 @@ module Goby
     # Prints the map in regards to what the player has seen.
     # Additionally, provides current location and the map's name.
     def print_map
-
       # Provide some spacing from the edge of the terminal.
-      3.times { print " " };
+      3.times { print ' ' }
 
-      print @location.map.name + "\n\n"
+      print "#{@location.map.name}\n\n"
 
       @location.map.tiles.each_with_index do |row, r|
         # Provide spacing for the beginning of each row.
-        2.times { print " " }
+        2.times { print ' ' }
 
-        row.each_with_index do |tile, t|
+        row.each_with_index do |_tile, t|
           print_tile(C[r, t])
         end
         print "\n"
@@ -228,7 +227,7 @@ module Goby
       print "\n"
 
       # Provide some spacing to center the legend.
-      3.times { print " " }
+      3.times { print ' ' }
 
       # Prints the legend.
       print "¶ - #{@name}'s\n       location\n\n"
@@ -237,14 +236,15 @@ module Goby
     # Prints a minimap of nearby tiles (using VIEW_DISTANCE).
     def print_minimap
       print "\n"
-      for y in (@location.coords.first-VIEW_DISTANCE)..(@location.coords.first+VIEW_DISTANCE)
+      ((@location.coords.first - VIEW_DISTANCE)..(@location.coords.first + VIEW_DISTANCE)).each do |y|
         # skip to next line if out of bounds from above map
         next if y.negative?
+
         # centers minimap
-        10.times { print " " }
-        for x in (@location.coords.second-VIEW_DISTANCE)..(@location.coords.second+VIEW_DISTANCE)
+        10.times { print ' ' }
+        ((@location.coords.second - VIEW_DISTANCE)..(@location.coords.second + VIEW_DISTANCE)).each do |x|
           # Prevents operations on nonexistent tiles.
-          print_tile(C[y, x]) if (@location.map.in_bounds(y, x))
+          print_tile(C[y, x]) if @location.map.in_bounds(y, x)
         end
         # new line if this row is not out of bounds
         print "\n" if y < @location.map.tiles.size
@@ -256,10 +256,10 @@ module Goby
     #
     # @param [C(Integer, Integer)] coords the y-x location of the tile.
     def print_tile(coords)
-      if ((@location.coords.first == coords.first) && (@location.coords.second == coords.second))
-        print "¶ "
+      if (@location.coords.first == coords.first) && (@location.coords.second == coords.second)
+        print '¶ '
       else
-        print @location.map.tiles[coords.first][coords.second].to_s
+        print @location.map.tiles[coords.first][coords.second]
       end
     end
 
@@ -267,9 +267,9 @@ module Goby
     #
     # @param [Location] location to update seen attribute for tiles on the map.
     def update_map(location = @location)
-      for y in (location.coords.first-VIEW_DISTANCE)..(location.coords.first+VIEW_DISTANCE)
-        for x in (location.coords.second-VIEW_DISTANCE)..(location.coords.second+VIEW_DISTANCE)
-          @location.map.tiles[y][x].seen = true if (@location.map.in_bounds(y, x))
+      ((location.coords.first - VIEW_DISTANCE)..(location.coords.first + VIEW_DISTANCE)).each do |y|
+        ((location.coords.second - VIEW_DISTANCE)..(location.coords.second + VIEW_DISTANCE)).each do |x|
+          @location.map.tiles[y][x].seen = true if @location.map.in_bounds(y, x)
         end
       end
     end
@@ -290,7 +290,7 @@ module Goby
       # Reduce gold if the player has any.
       if @gold.positive?
         type("Looks like you lost some gold...\n\n")
-        gold_lost = @gold/2
+        gold_lost = @gold / 2
         @gold -= gold_lost
       end
       gold_lost
@@ -298,7 +298,5 @@ module Goby
 
     attr_reader :location, :saved_maps
     attr_accessor :moved, :respawn_location
-
   end
-
 end
