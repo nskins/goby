@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'goby/cli'
 
 EXIT_SUCCESS = 0

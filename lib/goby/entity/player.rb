@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 module Goby
@@ -33,7 +35,7 @@ module Goby
       # Ensure that the map and the location are valid.
       new_map = DEFAULT_MAP
       new_coords = DEFAULT_COORDS
-      if location && location.map && location.coords
+      if location&.map && location.coords
         y = location.coords.first
         x = location.coords.second
         if location.map.in_bounds(y, x) && location.map.tiles[y][x].passable
@@ -210,7 +212,7 @@ module Goby
       # Provide some spacing from the edge of the terminal.
       3.times { print ' ' }
 
-      print @location.map.name + "\n\n"
+      print "#{@location.map.name}\n\n"
 
       @location.map.tiles.each_with_index do |row, r|
         # Provide spacing for the beginning of each row.
@@ -234,13 +236,13 @@ module Goby
     # Prints a minimap of nearby tiles (using VIEW_DISTANCE).
     def print_minimap
       print "\n"
-      for y in (@location.coords.first - VIEW_DISTANCE)..(@location.coords.first + VIEW_DISTANCE)
+      ((@location.coords.first - VIEW_DISTANCE)..(@location.coords.first + VIEW_DISTANCE)).each do |y|
         # skip to next line if out of bounds from above map
         next if y.negative?
 
         # centers minimap
         10.times { print ' ' }
-        for x in (@location.coords.second - VIEW_DISTANCE)..(@location.coords.second + VIEW_DISTANCE)
+        ((@location.coords.second - VIEW_DISTANCE)..(@location.coords.second + VIEW_DISTANCE)).each do |x|
           # Prevents operations on nonexistent tiles.
           print_tile(C[y, x]) if @location.map.in_bounds(y, x)
         end
@@ -265,8 +267,8 @@ module Goby
     #
     # @param [Location] location to update seen attribute for tiles on the map.
     def update_map(location = @location)
-      for y in (location.coords.first - VIEW_DISTANCE)..(location.coords.first + VIEW_DISTANCE)
-        for x in (location.coords.second - VIEW_DISTANCE)..(location.coords.second + VIEW_DISTANCE)
+      ((location.coords.first - VIEW_DISTANCE)..(location.coords.first + VIEW_DISTANCE)).each do |y|
+        ((location.coords.second - VIEW_DISTANCE)..(location.coords.second + VIEW_DISTANCE)).each do |x|
           @location.map.tiles[y][x].seen = true if @location.map.in_bounds(y, x)
         end
       end

@@ -1,10 +1,12 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 module Goby
   # Methods and variables for something that can battle with another Fighter.
   module Fighter
     # Exception thrown when a non-Fighter tries to enter battle.
-    class UnfightableException < Exception
+    class UnfightableException < StandardError
     end
 
     # The function that handles how an Fighter behaves after losing a battle.

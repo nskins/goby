@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 module Goby
@@ -27,7 +29,7 @@ module Goby
 
       super(entity)
 
-      entity.remove_battle_command(prev_weapon.attack) if prev_weapon && prev_weapon.attack
+      entity.remove_battle_command(prev_weapon.attack) if prev_weapon&.attack
 
       return unless @attack
 

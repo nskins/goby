@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 RSpec.describe do
@@ -42,14 +44,14 @@ RSpec.describe do
     it 'should print one commmand for one event' do
       player.move_right
       expect { display_special_commands(player) }.to output(
-        WorldCommand::SPECIAL_COMMANDS_HEADER + "talk\n\n"
+        "#{WorldCommand::SPECIAL_COMMANDS_HEADER}talk\n\n"
       ).to_stdout
     end
 
     it "should print two 'separated' commands for two events" do
       player.move_down
       expect { display_special_commands(player) }.to output(
-        WorldCommand::SPECIAL_COMMANDS_HEADER + "shop, talk\n\n"
+        "#{WorldCommand::SPECIAL_COMMANDS_HEADER}shop, talk\n\n"
       ).to_stdout
     end
 
@@ -57,7 +59,7 @@ RSpec.describe do
       player.move_down
       player.move_right
       expect { display_special_commands(player) }.to output(
-        WorldCommand::SPECIAL_COMMANDS_HEADER + "shop, talk\n\n"
+        "#{WorldCommand::SPECIAL_COMMANDS_HEADER}shop, talk\n\n"
       ).to_stdout
     end
   end
@@ -70,8 +72,7 @@ RSpec.describe do
     it 'should print the default commands and the special commands' do
       player.move_right
       expect { help(player) }.to output(
-        WorldCommand::DEFAULT_COMMANDS + WorldCommand::SPECIAL_COMMANDS_HEADER +
-        "talk\n\n"
+        "#{WorldCommand::DEFAULT_COMMANDS}#{WorldCommand::SPECIAL_COMMANDS_HEADER}talk\n\n"
       ).to_stdout
     end
   end

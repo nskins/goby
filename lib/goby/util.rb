@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'readline'
 require 'yaml'
 
@@ -59,7 +61,7 @@ module Goby
     end
     puts "\n" if doublespace
 
-    Readline::HISTORY.push(input) if (input.size > 1) and (input != Readline::HISTORY.to_a[-1])
+    Readline::HISTORY.push(input) if (input.size > 1) && (input != Readline::HISTORY.to_a[-1])
 
     lowercase ? input.downcase : input
   end

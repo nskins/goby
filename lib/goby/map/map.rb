@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Goby
   # A 2D arrangement of Tiles. The Player can move around on it.
   class Map
@@ -24,7 +26,7 @@ module Goby
       output = ''
       @tiles.each do |row|
         row.each do |tile|
-          output += (tile.graphic + ' ')
+          output += "#{tile.graphic} "
         end
         output += "\n"
       end

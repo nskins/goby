@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 module Goby
@@ -27,7 +29,7 @@ module Goby
 
       # See its attr_accessor below.
       @outfit = {}
-      outfit.each do |_type, value|
+      outfit.each_value do |value|
         value.equip(self)
       end
 
@@ -66,13 +68,13 @@ module Goby
     # @param [[Item]] treasures the list of treasures.
     def add_loot(gold, treasures)
       type('Loot: ')
-      if gold.positive? || (treasures && treasures.any?)
+      if gold.positive? || treasures&.any?
         print "\n"
         if gold.positive?
           type("* #{gold} gold\n")
           add_gold(gold)
         end
-        if treasures && treasures.any?
+        if treasures&.any?
           treasures.each do |treasure|
             unless treasure.nil?
               type("* #{treasure.name}\n")
@@ -152,19 +154,19 @@ module Goby
 
       puts 'Equipment:'
       print '* Weapon: '
-      puts @outfit[:weapon] ? "#{@outfit[:weapon].name}" : 'none'
+      puts @outfit[:weapon] ? @outfit[:weapon].name.to_s : 'none'
 
       print '* Shield: '
-      puts @outfit[:shield] ? "#{@outfit[:shield].name}" : 'none'
+      puts @outfit[:shield] ? @outfit[:shield].name.to_s : 'none'
 
       print '* Helmet: '
-      puts @outfit[:helmet] ? "#{@outfit[:helmet].name}" : 'none'
+      puts @outfit[:helmet] ? @outfit[:helmet].name.to_s : 'none'
 
       print '* Torso: '
-      puts @outfit[:torso] ? "#{@outfit[:torso].name}" : 'none'
+      puts @outfit[:torso] ? @outfit[:torso].name.to_s : 'none'
 
       print '* Legs: '
-      puts @outfit[:legs] ? "#{@outfit[:legs].name}" : 'none'
+      puts @outfit[:legs] ? @outfit[:legs].name.to_s : 'none'
 
       print "\n"
     end
@@ -222,7 +224,7 @@ module Goby
       # hp should not be greater than max_hp
       constructed_stats[:hp] = [constructed_stats[:hp], constructed_stats[:max_hp]].min
       # ensure hp is at least 0
-      constructed_stats[:hp] = constructed_stats[:hp] > 0 ? constructed_stats[:hp] : 0
+      constructed_stats[:hp] = constructed_stats[:hp].positive? ? constructed_stats[:hp] : 0
       # ensure all other stats > 0
       constructed_stats.each do |key, value|
         if %i[max_hp attack defense agility].include?(key)

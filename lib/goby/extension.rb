@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Provides additional methods for Array.
 class Array
   # Returns true iff the array is not empty.

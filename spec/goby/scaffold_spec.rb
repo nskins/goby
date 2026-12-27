@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'goby'
 require 'fileutils'
 
@@ -8,7 +10,7 @@ RSpec.describe Scaffold do
       Scaffold.simple project
 
       # Ensure all of the directories exist.
-      expect(Dir.exist?("#{project}")).to be true
+      expect(Dir.exist?(project.to_s)).to be true
       ['', 'battle', 'entity',
        'event', 'item', 'map'].each do |dir|
         expect(Dir.exist?("#{project}/src/#{dir}")).to be true

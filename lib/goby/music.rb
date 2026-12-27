@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Goby
   # Methods for playing/stopping background music (BGM).
   module Music
@@ -31,7 +33,7 @@ module Goby
 
       # This thread loops the music until one calls #stop_music.
       @@thread = Thread.new do
-        while true
+        loop do
           Process.wait(@@pid) if @@pid
           @@pid = Process.spawn("#{@@program} #{filename}", out: '/dev/null')
         end
@@ -45,7 +47,7 @@ module Goby
       Process.kill('SIGKILL', @@pid) if @@pid
       @@pid = nil
 
-      @@thread.kill if @@thread
+      @@thread&.kill
       @@thread = nil
 
       @@file = nil

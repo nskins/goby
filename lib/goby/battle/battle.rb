@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'goby'
 
 module Goby
@@ -20,7 +22,7 @@ module Goby
         attackers = determine_order
 
         # Both choose an attack.
-        attacks = attackers.map { |attacker| attacker.choose_attack }
+        attacks = attackers.map(&:choose_attack)
 
         2.times do |i|
           # The attacker runs its attack on the other attacker.

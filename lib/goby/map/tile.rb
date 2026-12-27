@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Goby
   # Describes a single location on a Map. Can have Events and Monsters.
   # Provides variables that control its graphical representation on the Map.
@@ -35,7 +37,7 @@ module Goby
     #
     # @return [String] the string representation.
     def to_s
-      @seen ? @graphic + ' ' : '  '
+      @seen ? "#{@graphic} " : '  '
     end
 
     attr_accessor :passable, :seen, :description, :events, :monsters, :graphic

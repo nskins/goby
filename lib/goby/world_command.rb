@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Goby
   # Functions that handle commands on the "world map."
   module WorldCommand
@@ -36,7 +38,7 @@ module Goby
     # @param [Player] player the player who wants to see the special commands.
     def display_special_commands(player)
       events = player.location.map.tiles[player.location.coords.first][player.location.coords.second].events
-      return unless events.nonempty? && events.any? { |event| event.visible }
+      return unless events.nonempty? && events.any?(&:visible)
 
       print SPECIAL_COMMANDS_HEADER + (events.each_with_object([]) do |event, commands|
         commands << event.command if event.visible
@@ -78,7 +80,7 @@ module Goby
         # TODO: this chunk could be a private function.
         # Determine the name of the second "argument."
         name = words[1]
-        for i in 2..(words.size - 1) do
+        (2..(words.size - 1)).each do |i|
           name << ' ' << words[i]
         end
 
