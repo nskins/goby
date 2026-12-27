@@ -194,7 +194,7 @@ module Goby
         # Delete the item if the amount becomes non-positive.
         @inventory.delete_at(index) if couple.second.nonpositive?
 
-        return
+        break
       end
     end
 
