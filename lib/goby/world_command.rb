@@ -4,24 +4,22 @@ module Goby
   # Functions that handle commands on the "world map."
   module WorldCommand
     # String literal providing default commands.
-    DEFAULT_COMMANDS =
-      %{     Command          Purpose
+    DEFAULT_COMMANDS = <<~COMMANDS
+      Command          Purpose
 
-        w (↑)
-  a (←) s (↓) d (→)       Movement
+      w,a,s,d          Movement
+      help             Show the help menu
+      map              Print the map
+      inv              Check inventory
+      status           Show player status
+      use [item]       Use the specified item
+      drop [item]      Drop the specified item
+      equip [item]     Equip the specified item
+      unequip [item]   Unequip the specified item
+      save             Save the game
+      quit             Quit the game
 
-          help      Show the help menu
-         map       Print the map
-          inv         Check inventory
-        status         Show player status
-      use [item]      Use the specified item
-      drop [item]        Drop the specified item
-     equip [item]      Equip the specified item
-    unequip [item]    Unequip the specified item
-         save              Save the game
-         quit               Quit the game
-
-  }
+    COMMANDS
 
     # String literal for the special commands header.
     SPECIAL_COMMANDS_HEADER = '* Special commands: '
