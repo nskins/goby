@@ -7,7 +7,7 @@ module Goby
     DEFAULT_COMMANDS = <<~COMMANDS
       Command          Purpose
 
-      w,a,s,d          Movement
+      ← ↑ ↓ →          Movement
       help             Show the help menu
       map              Print the map
       inv              Check inventory
