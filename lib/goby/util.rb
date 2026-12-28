@@ -46,6 +46,55 @@ module Goby
     attr_reader :map, :coords
   end
 
+  # Escape sequences recognized as arrow-key presses.
+  ARROW_KEY_SEQUENCES = [
+    "\e[A", "\e[B", "\e[C", "\e[D",
+    "\eOA", "\eOB", "\eOC", "\eOD"
+  ].freeze
+
+  # Reads a line of input character by character.
+  # Arrow-key escape sequences are returned immediately without waiting for Enter.
+  # Returns nil on EOF (or Ctrl-D with an empty buffer).
+  #
+  # @param [IO] io the input stream to read from.
+  # @param [Boolean] echo mark true to echo typed characters to stdout.
+  # @return [String, nil] the entered line, an arrow-key escape sequence, or nil on EOF.
+  def read_chars_with_arrows(io, echo: false)
+    buffer = +''
+
+    loop do
+      char = io.getc
+      return nil if char.nil?
+
+      case char
+      when "\r", "\n"
+        print "\r\n" if echo
+        return buffer
+      when "\u007F", "\b"
+        next if buffer.empty?
+
+        buffer.chop!
+        print "\b \b" if echo
+      when "\e"
+        sequence = +char
+        2.times do
+          next_char = io.getc
+          break if next_char.nil?
+
+          sequence << next_char
+        end
+        return sequence if ARROW_KEY_SEQUENCES.include?(sequence)
+      when "\u0003"
+        raise Interrupt
+      when "\u0004"
+        return buffer.empty? ? nil : buffer
+      else
+        buffer << char
+        print char if echo
+      end
+    end
+  end
+
   # Simple player input script.
   #
   # @param [Boolean] lowercase mark true if response should be returned lowercase.

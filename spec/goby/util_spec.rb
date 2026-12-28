@@ -84,6 +84,49 @@ RSpec.describe do
     end
   end
 
+  context 'read chars with arrows' do
+    it 'should return a normal line of input without the newline' do
+      io = StringIO.new("shop\n")
+      expect(read_chars_with_arrows(io)).to eq 'shop'
+    end
+
+    it 'should return arrow-key escape sequences immediately without Enter' do
+      io = StringIO.new("\e[A\e[B\e[C\e[D")
+      expect(read_chars_with_arrows(io)).to eq "\e[A"
+      expect(read_chars_with_arrows(io)).to eq "\e[B"
+      expect(read_chars_with_arrows(io)).to eq "\e[C"
+      expect(read_chars_with_arrows(io)).to eq "\e[D"
+    end
+
+    it 'should also recognize application-mode arrow sequences' do
+      io = StringIO.new("\eOA\eOB\eOC\eOD")
+      expect(read_chars_with_arrows(io)).to eq "\eOA"
+      expect(read_chars_with_arrows(io)).to eq "\eOB"
+      expect(read_chars_with_arrows(io)).to eq "\eOC"
+      expect(read_chars_with_arrows(io)).to eq "\eOD"
+    end
+
+    it 'should handle backspace while reading a line' do
+      io = StringIO.new("shox\bp\n")
+      expect(read_chars_with_arrows(io)).to eq 'shop'
+    end
+
+    it 'should return nil on EOF' do
+      io = StringIO.new('')
+      expect(read_chars_with_arrows(io)).to be_nil
+    end
+
+    it 'should echo characters and handle backspace when echo is enabled' do
+      io = StringIO.new("ab\bcd\n")
+      expect { read_chars_with_arrows(io, echo: true) }.to output("ab\b \bcd\r\n").to_stdout
+    end
+
+    it 'should raise Interrupt on Ctrl-C' do
+      io = StringIO.new("\u0003")
+      expect { read_chars_with_arrows(io) }.to raise_error(Interrupt)
+    end
+  end
+
   context 'type' do
     it 'should print the given message' do
       expect { type('HELLO') }.to output('HELLO').to_stdout
