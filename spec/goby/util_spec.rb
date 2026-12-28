@@ -151,6 +151,16 @@ RSpec.describe do
       expect(read_chars_with_arrows(io)).to be_nil
     end
 
+    it 'should return nil on Ctrl-D with an empty buffer' do
+      io = StringIO.new("\u0004")
+      expect(read_chars_with_arrows(io)).to be_nil
+    end
+
+    it 'should return the buffered input on Ctrl-D with a non-empty buffer' do
+      io = StringIO.new("sho\u0004")
+      expect(read_chars_with_arrows(io)).to eq 'sho'
+    end
+
     it 'should echo characters and handle backspace when echo is enabled' do
       io = StringIO.new("ab\bcd\n")
       expect { read_chars_with_arrows(io, echo: true) }.to output("ab\b \bcd\r\n").to_stdout
