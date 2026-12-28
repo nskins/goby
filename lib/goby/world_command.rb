@@ -21,6 +21,22 @@ module Goby
 
     COMMANDS
 
+    # Maps movement keys to player movement methods.
+    MOVEMENT_COMMANDS = {
+      "\e[A" => :move_up,
+      "\e[B" => :move_down,
+      "\e[C" => :move_right,
+      "\e[D" => :move_left,
+      "\eOA" => :move_up,
+      "\eOB" => :move_down,
+      "\eOC" => :move_right,
+      "\eOD" => :move_left,
+      'w' => :move_up,
+      's' => :move_down,
+      'd' => :move_right,
+      'a' => :move_left
+    }.freeze
+
     # String literal for the special commands header.
     SPECIAL_COMMANDS_HEADER = '* Special commands: '
     # Message for when the player tries to drop a non-existent item.
