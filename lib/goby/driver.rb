@@ -38,7 +38,9 @@ module Goby
     end
 
     # Receive input and run the command.
-    input = player_input prompt: '> '
+    # Arrow keys return immediately; nil signals EOF and ends the game loop.
+    input = player_input prompt: '> ', arrows: true
+    input ||= 'quit'
     interpret_command(input, player)
 
     !input.eql?('quit')

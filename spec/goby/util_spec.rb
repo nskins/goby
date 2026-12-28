@@ -82,6 +82,94 @@ RSpec.describe do
 
       expect(Readline::HISTORY.size).to eq 0
     end
+
+    it 'should return arrow keys immediately and unchanged when arrows are enabled' do
+      original_stdin = $stdin
+      begin
+        $stdin = StringIO.new("\e[ASHOP\n")
+        expect(player_input(arrows: true, doublespace: false)).to eq "\e[A"
+        expect(player_input(arrows: true, doublespace: false)).to eq 'shop'
+        expect(Readline::HISTORY.to_a).to eq ['SHOP']
+      ensure
+        $stdin = original_stdin
+      end
+    end
+
+    it 'should return nil on EOF when arrows are enabled' do
+      original_stdin = $stdin
+      begin
+        $stdin = StringIO.new('')
+        expect(player_input(arrows: true)).to be_nil
+      ensure
+        $stdin = original_stdin
+      end
+    end
+
+    it 'should use raw mode when arrows are enabled on a TTY' do
+      tty = double('tty')
+      allow(tty).to receive(:tty?).and_return(true)
+      expect(tty).to receive(:raw).and_yield(StringIO.new("\e[B"))
+      original_stdin = $stdin
+      begin
+        $stdin = tty
+        expect(player_input(arrows: true, doublespace: false)).to eq "\e[B"
+      ensure
+        $stdin = original_stdin
+      end
+    end
+  end
+
+  context 'read chars with arrows' do
+    it 'should return a normal line of input without the newline' do
+      io = StringIO.new("shop\n")
+      expect(read_chars_with_arrows(io)).to eq 'shop'
+    end
+
+    it 'should return arrow-key escape sequences immediately without Enter' do
+      io = StringIO.new("\e[A\e[B\e[C\e[D")
+      expect(read_chars_with_arrows(io)).to eq "\e[A"
+      expect(read_chars_with_arrows(io)).to eq "\e[B"
+      expect(read_chars_with_arrows(io)).to eq "\e[C"
+      expect(read_chars_with_arrows(io)).to eq "\e[D"
+    end
+
+    it 'should also recognize application-mode arrow sequences' do
+      io = StringIO.new("\eOA\eOB\eOC\eOD")
+      expect(read_chars_with_arrows(io)).to eq "\eOA"
+      expect(read_chars_with_arrows(io)).to eq "\eOB"
+      expect(read_chars_with_arrows(io)).to eq "\eOC"
+      expect(read_chars_with_arrows(io)).to eq "\eOD"
+    end
+
+    it 'should handle backspace while reading a line' do
+      io = StringIO.new("shox\bp\n")
+      expect(read_chars_with_arrows(io)).to eq 'shop'
+    end
+
+    it 'should return nil on EOF' do
+      io = StringIO.new('')
+      expect(read_chars_with_arrows(io)).to be_nil
+    end
+
+    it 'should return nil on Ctrl-D with an empty buffer' do
+      io = StringIO.new("\u0004")
+      expect(read_chars_with_arrows(io)).to be_nil
+    end
+
+    it 'should return the buffered input on Ctrl-D with a non-empty buffer' do
+      io = StringIO.new("sho\u0004")
+      expect(read_chars_with_arrows(io)).to eq 'sho'
+    end
+
+    it 'should echo characters and handle backspace when echo is enabled' do
+      io = StringIO.new("ab\bcd\n")
+      expect { read_chars_with_arrows(io, echo: true) }.to output("ab\b \bcd\r\n").to_stdout
+    end
+
+    it 'should raise Interrupt on Ctrl-C' do
+      io = StringIO.new("\u0003")
+      expect { read_chars_with_arrows(io) }.to raise_error(Interrupt)
+    end
   end
 
   context 'type' do
@@ -171,6 +259,18 @@ RSpec.describe do
             player_input doublespace: false, prompt: 'testing: '
           end
         end.to output('testing: ').to_stdout
+      end
+
+      it 'prints the prompt and newline for arrow input' do
+        original_stdin = $stdin
+        begin
+          $stdin = StringIO.new("\e[A")
+          expect do
+            expect(player_input(prompt: '> ', arrows: true)).to eq "\e[A"
+          end.to output("> \n").to_stdout
+        ensure
+          $stdin = original_stdin
+        end
       end
 
       it 'passes the prompt to Readline in interactive mode' do

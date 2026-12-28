@@ -7,7 +7,7 @@ module Goby
     DEFAULT_COMMANDS = <<~COMMANDS
       Command          Purpose
 
-      w,a,s,d          Movement
+      ← ↑ ↓ →          Movement
       help             Show the help menu
       map              Print the map
       inv              Check inventory
@@ -20,6 +20,22 @@ module Goby
       quit             Quit the game
 
     COMMANDS
+
+    # Maps movement keys to player movement methods.
+    MOVEMENT_COMMANDS = {
+      "\e[A" => :move_up,
+      "\e[B" => :move_down,
+      "\e[C" => :move_right,
+      "\e[D" => :move_left,
+      "\eOA" => :move_up,
+      "\eOB" => :move_down,
+      "\eOC" => :move_right,
+      "\eOD" => :move_left,
+      'w' => :move_up,
+      's' => :move_down,
+      'd' => :move_right,
+      'a' => :move_left
+    }.freeze
 
     # String literal for the special commands header.
     SPECIAL_COMMANDS_HEADER = '* Special commands: '
@@ -70,6 +86,15 @@ module Goby
     def interpret_command(command, player)
       return if command.eql?('quit')
 
+      # Handle movement commands.
+      # Match arrow sequences before lowercasing since downcase would alter them.
+      trimmed_command = command.strip
+      movement = MOVEMENT_COMMANDS[trimmed_command] || MOVEMENT_COMMANDS[trimmed_command.downcase]
+      if movement
+        player.public_send(movement)
+        return
+      end
+
       words = command.split
 
       # Default commands that take multiple "arguments" (words).
@@ -112,19 +137,7 @@ module Goby
 
       # TODO: map command input to functions? Maybe this can
       #       also be done with the multiple-word commands?
-      if command.casecmp('w').zero?
-        player.move_up
-        return
-      elsif command.casecmp('a').zero?
-        player.move_left
-        return
-      elsif command.casecmp('s').zero?
-        player.move_down
-        return
-      elsif command.casecmp('d').zero?
-        player.move_right
-        return
-      elsif command.casecmp('help').zero?
+      if command.casecmp('help').zero?
         help(player)
         return
       elsif command.casecmp('map').zero?

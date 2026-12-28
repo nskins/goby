@@ -196,5 +196,39 @@ RSpec.describe do
         expect(player.location.coords).to eq C[0, 0]
       end
     end
+
+    context 'arrow keys' do
+      it 'should correctly move the player around' do
+        interpret_command("\e[B", player)
+        expect(player.location.coords).to eq C[1, 0]
+        interpret_command("\e[C", player)
+        expect(player.location.coords).to eq C[1, 1]
+        interpret_command("\e[A", player)
+        expect(player.location.coords).to eq C[0, 1]
+        interpret_command("\e[D", player)
+        expect(player.location.coords).to eq C[0, 0]
+      end
+
+      it 'should correctly move the player around in application mode' do
+        interpret_command("\eOB", player)
+        expect(player.location.coords).to eq C[1, 0]
+        interpret_command("\eOC", player)
+        expect(player.location.coords).to eq C[1, 1]
+        interpret_command("\eOA", player)
+        expect(player.location.coords).to eq C[0, 1]
+        interpret_command("\eOD", player)
+        expect(player.location.coords).to eq C[0, 0]
+      end
+
+      it 'should not match commands that begin with a movement letter' do
+        player.move_down
+        __stdin("exit\n") do
+          expect { interpret_command('shop', player) }.to output(
+            /Welcome to Shop\./
+          ).to_stdout
+        end
+        expect(player.location.coords).to eq C[1, 0]
+      end
+    end
   end
 end
