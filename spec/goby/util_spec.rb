@@ -82,6 +82,41 @@ RSpec.describe do
 
       expect(Readline::HISTORY.size).to eq 0
     end
+
+    it 'should return arrow keys immediately and unchanged when arrows are enabled' do
+      original_stdin = $stdin
+      begin
+        $stdin = StringIO.new("\e[ASHOP\n")
+        expect(player_input(arrows: true, doublespace: false)).to eq "\e[A"
+        expect(player_input(arrows: true, doublespace: false)).to eq 'shop'
+        expect(Readline::HISTORY.to_a).to eq ['SHOP']
+      ensure
+        $stdin = original_stdin
+      end
+    end
+
+    it 'should return nil on EOF when arrows are enabled' do
+      original_stdin = $stdin
+      begin
+        $stdin = StringIO.new('')
+        expect(player_input(arrows: true)).to be_nil
+      ensure
+        $stdin = original_stdin
+      end
+    end
+
+    it 'should use raw mode when arrows are enabled on a TTY' do
+      tty = double('tty')
+      allow(tty).to receive(:tty?).and_return(true)
+      expect(tty).to receive(:raw).and_yield(StringIO.new("\e[B"))
+      original_stdin = $stdin
+      begin
+        $stdin = tty
+        expect(player_input(arrows: true, doublespace: false)).to eq "\e[B"
+      ensure
+        $stdin = original_stdin
+      end
+    end
   end
 
   context 'read chars with arrows' do
@@ -214,6 +249,18 @@ RSpec.describe do
             player_input doublespace: false, prompt: 'testing: '
           end
         end.to output('testing: ').to_stdout
+      end
+
+      it 'prints the prompt and newline for arrow input' do
+        original_stdin = $stdin
+        begin
+          $stdin = StringIO.new("\e[A")
+          expect do
+            expect(player_input(prompt: '> ', arrows: true)).to eq "\e[A"
+          end.to output("> \n").to_stdout
+        ensure
+          $stdin = original_stdin
+        end
       end
 
       it 'passes the prompt to Readline in interactive mode' do

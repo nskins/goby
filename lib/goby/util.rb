@@ -95,14 +95,38 @@ module Goby
     end
   end
 
+  # Reads input with arrow-key support, printing the prompt first.
+  # Uses raw mode on a real terminal so arrow keys are received without Enter;
+  # falls back to reading characters directly from the stream otherwise.
+  #
+  # @param [String] prompt the prompt displayed before reading input.
+  # @return [String, nil] the entered line, arrow-key escape sequence, or nil on EOF.
+  def read_input_with_arrows(prompt = '')
+    print prompt
+    $stdout.flush
+
+    if $stdin.respond_to?(:tty?) && $stdin.tty?
+      require 'io/console'
+      $stdin.raw do |io|
+        read_chars_with_arrows(io, echo: true)
+      end
+    else
+      read_chars_with_arrows($stdin)
+    end
+  end
+
   # Simple player input script.
   #
   # @param [Boolean] lowercase mark true if response should be returned lowercase.
   # @param [String] prompt the prompt for the user to input information.
   # @param [Boolean] doublespace mark false if extra space should not be printed after input.
-  def player_input(lowercase: true, prompt: '', doublespace: true)
+  # @param [Boolean] arrows mark true to enable immediate arrow-key input without Enter.
+  def player_input(lowercase: true, prompt: '', doublespace: true, arrows: false)
     # When using Readline, rspec actually prompts the user for input, freezing the tests.
-    if ENV['TEST'] == 'rspec'
+    if arrows
+      input = read_input_with_arrows(prompt)
+      return nil if input.nil?
+    elsif ENV['TEST'] == 'rspec'
       print prompt
       input = $stdin.gets.chomp
     else
@@ -110,9 +134,12 @@ module Goby
     end
     puts "\n" if doublespace
 
-    Readline::HISTORY.push(input) if (input.size > 1) && (input != Readline::HISTORY.to_a[-1])
+    is_arrow = ARROW_KEY_SEQUENCES.include?(input)
+    if !is_arrow && (input.size > 1) && (input != Readline::HISTORY.to_a[-1])
+      Readline::HISTORY.push(input)
+    end
 
-    lowercase ? input.downcase : input
+    (is_arrow || !lowercase) ? input : input.downcase
   end
 
   # Prints text as if it were being typed.
